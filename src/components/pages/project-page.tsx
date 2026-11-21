@@ -17,6 +17,7 @@ import { Metadata } from "next";
 import { getProjectMetadata } from "@/config/metadata.config";
 import { getSiteUrl } from "@/config/env.config";
 import { ProjectJsonLd } from "../metadata/json-ld";
+import { portableTextComponents } from "@/components/features/portable-text-renderer";
 
 export async function generateMetadata({
   params,
@@ -165,8 +166,13 @@ export async function ProjectPage({
         </div>
 
         {/* Content */}
-        <div className="prose prose-zinc prose-invert max-w-none prose-p:leading-relaxed prose-p:text-zinc-400 prose-headings:text-zinc-100 prose-a:text-cyan-500 hover:prose-a:text-cyan-400 prose-img:rounded-xl">
-          {project?.description && <PortableText value={project.description} />}
+        <div className="prose prose-zinc prose-invert max-w-none prose-p:my-8 prose-p:leading-relaxed md:prose-p:leading-8 prose-headings:text-zinc-100 prose-img:rounded-xl space-y-8">
+          {project?.description && (
+            <PortableText
+              value={project.description}
+              components={portableTextComponents}
+            />
+          )}
         </div>
       </div>
     </div>
