@@ -1,3 +1,4 @@
-import { ProjectPage } from "@/components/pages/project-page";
+import { ProjectPage, generateMetadata } from "@/components/pages/project-page";
 
+export { generateMetadata };
 export default ProjectPage;

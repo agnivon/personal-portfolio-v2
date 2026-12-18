@@ -74,15 +74,17 @@ export async function ProjectPage({
                 Source
               </a>
             )}
-            <a
-              href={project?.projectUrl || ""}
-              rel="noreferrer noopener"
-              target="_blank"
-              className="flex items-center justify-center bg-cyan-500 text-zinc-950 hover:bg-cyan-400 rounded-full px-6 py-2.5 font-bold transition-colors"
-            >
-              <ExternalLinkIcon className="w-4 h-4 mr-2" />
-              Visit Site
-            </a>
+            {project?.projectUrl && (
+              <a
+                href={project.projectUrl}
+                rel="noreferrer noopener"
+                target="_blank"
+                className="flex items-center justify-center bg-cyan-500 text-zinc-950 hover:bg-cyan-400 rounded-full px-6 py-2.5 font-bold transition-colors"
+              >
+                <ExternalLinkIcon className="w-4 h-4 mr-2" />
+                Visit Site
+              </a>
+            )}
           </div>
         </div>
 
