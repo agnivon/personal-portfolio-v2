@@ -9,7 +9,8 @@ const ProfilesSection = ({
 }: {
   profiles: PROFILES_QUERYResult[number]["otherProfileLinks"];
 }) => {
-  if (!profiles || profiles.length === 0) return null;
+  const validProfiles = profiles?.filter((e) => Boolean(e.link));
+  if (!validProfiles || validProfiles.length === 0) return null;
   
   return (
     <section className="my-20 max-w-5xl mx-auto px-4 md:px-10 scroll-mt-32">
@@ -17,11 +18,12 @@ const ProfilesSection = ({
         Other Profiles
       </h2>
       <div className="flex flex-wrap justify-center gap-6 w-full">
-        {profiles.map((e) => (
+        {validProfiles.map((e) => (
           <Link
-            href={e.link || ""}
+            href={e.link!}
             key={e.name}
             target="_blank"
+            rel="noreferrer noopener"
             className="group flex flex-col w-full sm:w-[calc((100%_-_1.5rem)/2)] md:w-[calc((100%_-_3rem)/3)]"
           >
             <div

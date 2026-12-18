@@ -83,10 +83,14 @@ export const portableTextComponents: PortableTextComponents = {
       </code>
     ),
     link: ({ children, value }) => {
-      const isExternal = !value?.href?.startsWith("/");
+      const href = value?.href;
+      if (!href) {
+        return <span>{children}</span>;
+      }
+      const isExternal = !href.startsWith("/");
       return (
         <a
-          href={value?.href}
+          href={href}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noreferrer noopener" : undefined}
           className="inline-flex items-center text-cyan-400 hover:text-cyan-300 underline underline-offset-4 decoration-cyan-500/40 hover:decoration-cyan-400 transition-colors font-medium"
